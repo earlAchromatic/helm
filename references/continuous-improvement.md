@@ -2,6 +2,8 @@
 
 Run this debrief after every HELM feedback response reaches the end state requested by the user and its code, draft, or publication state has been verified. Complete the requested pull-request work first so self-improvement cannot distract from, alter, or delay it.
 
+First identify the owner. For a transferable engineering lesson, check `earlAchromatic/judgement` for existing coverage and suggest a counterexample or evaluation there. Keep product facts in the relevant repository. If the principle already exists but this role missed it, examine local routing. Report external candidates separately. Role maintenance permission does not authorize changing another repository.
+
 ## Diagnose the Authoring Process
 
 Answer from concrete evidence gathered during the response:
