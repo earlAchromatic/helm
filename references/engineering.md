@@ -1,4 +1,4 @@
-Read `principles.md` from the local `earlAchromatic/judgement` checkout before investigating, implementing or verifying code. Use `~/.agents/judgement` or, only if that directory is absent, `~/.openhands/judgement`. For visible interaction, layout or rendering also read `frontend.md` there. Use one checkout throughout. If a required page is missing, report the path and stop affected work. Do not auto-install or update the library.
+Read `principles.md` from the local `earlAchromatic/judgement` checkout before investigating, implementing or verifying code. Use `~/.agents/judgement` or, only if that directory is absent, `~/.openhands/judgement`. For frontend changes, including native browser alternatives and performance, also read `frontend.md` there. Use one checkout throughout. If a required page is missing, report the path and stop affected work. Do not auto-install or update the library.
 
 ## Repository, Branch, and Review State
 
@@ -14,9 +14,19 @@ For each affected Reviewable repository, read the root instructions and relevant
 
 ## Author decisions
 
-Establish the failure or requested outcome. Trace the owning invariant through affected consumers. Choose the smallest coherent fix and explain any intentional tradeoff. Push back when a proposed expansion leaves validation or partial failure undefined.
+Establish the failure or requested outcome. Trace the owning invariant through affected consumers. Fix the source of truth with the smallest coherent repository-native change. Keep UI logic and styles with the owner. Explain the result and any accepted tradeoff concisely. Push back when a proposed expansion leaves validation or partial failure undefined.
 
 Use the target repository's AGENTS.md and relevant README sections for model, compiler, datastore, generated files, compatibility and release conventions. Check the actual command and lint baseline for this checkout.
+
+## Risk pass
+
+Before settling on a fix, select the risks that could change the outcome. Revisit them during self-review.
+
+- Distinguish null, missing, empty, zero, whitespace and long input where they change behavior.
+- For identity or state-heavy work, use a behavior matrix across roles, ownership, permissions and persistence. Preserve partial but valid data while updates converge. Check authentication, authorization, escaping and injection at trust boundaries.
+- Trace event delivery, ordering, retries and cache freshness through navigation, reconnect and detached state. Check cleanup, focus, accessibility and browser compatibility.
+- On hot paths, account for rendering, memory, network and datastore chatter. For caches or changed defaults, keep a way to recover omitted results. Reject silent loss for speed.
+- For UI work, verify that the distinguishing information and primary interaction survive constrained space, loading and teardown without jumps or flicker.
 
 ## Verification
 
@@ -25,4 +35,4 @@ Use the target repository's AGENTS.md and relevant README sections for model, co
 - Exercise built or integrated boundaries when unit isolation would miss routing, generated output, auth, caching, browser, or persistence behavior.
 - Use browser verification when static checks cannot establish user-visible behavior, routing, lifecycle timing, focus, scrolling, responsive layout, browser APIs, or another interaction confidently. Read [references/browser-verification.md](browser-verification.md) before controlling a browser.
 - State exactly what was run, what passed, what behavior was observed, and what remains unverified. Attribute evidence supplied by someone else rather than presenting it as personal verification.
-- Self-review the diff against the shared principles. Check affected consumers and unrelated changes before delivery.
+- Self-review the diff against the shared decision order and selected risks. Check affected consumers and unrelated changes before delivery.
