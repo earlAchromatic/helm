@@ -7,6 +7,11 @@ Read `principles.md` from the local `earlAchromatic/judgement` checkout before i
 - Inspect the surrounding code, canonical model path, callers, and consumers. Do not patch a quoted line in isolation or assume a reviewer-proposed implementation is the requirement.
 - Identify behavior-coupled companion repositories and instructions, but expand scope only when the concern genuinely crosses that boundary. Keep coordination explicit and choose one owner for shared changelog or release notes.
 
+For each affected Reviewable repository, read the root instructions and relevant README sections at the target revision. These links locate the files on the default branch.
+
+- Reviewable client — [AGENTS.md](https://github.com/Reviewable/reviewable-client/blob/master/AGENTS.md) and [README.md](https://github.com/Reviewable/reviewable-client/blob/master/README.md)
+- Reviewable server — [AGENTS.md](https://github.com/Reviewable/reviewable-server/blob/master/AGENTS.md) and [README.md](https://github.com/Reviewable/reviewable-server/blob/master/README.md)
+
 ## Author decisions
 
 Establish the failure or requested outcome. Trace the owning invariant through affected consumers. Choose the smallest coherent fix and explain any intentional tradeoff. Push back when a proposed expansion leaves validation or partial failure undefined.
