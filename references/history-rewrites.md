@@ -19,5 +19,5 @@ Read this before a non-fast-forward Publish on Push delivery, including an amend
    ```
 
    Substitute the exact approved values. Do not use `--force`, a `+` refspec, or a lease without its explicit expected SHA. An implicit lease can change under a background fetch and does not enforce the approved destination tip.
-3. If the push or lease fails, do not refresh the lease and retry. Publication may still be armed, and a competing push may already have triggered it. Follow `SKILL.md`'s failed-push inspection and cancellation procedure before any retry or draft change. A lease protects the Git update, not the queued Reviewable publication.
+3. If the push or lease fails, do not refresh the lease and retry. Publication may still be armed, and a competing push may already have triggered it. Follow [delivery.md](delivery.md)’s failed-push inspection and cancellation procedure before any retry or draft change. A lease protects the Git update, not the queued Reviewable publication.
 4. Verify the destination tip, ingested Reviewable revision, exact published payload, cleared queue, and empty HELM draft state as for normal delivery.
