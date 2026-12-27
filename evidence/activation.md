@@ -1,10 +1,18 @@
 # HELM activation checks
 
+## Original refactor measurements
+
 The full entrypoint went from 3,461 to 798 tokens with o200k_base. A visual fix now needs about 2,500 tokens of guidance including the engineering and browser references, down from 4,142. These counts include each file once. A full feedback workflow can still cost more than before, particularly when the agent rereads the catalog copy.
 
 ## OpenHands
 
-Run `python -m unittest discover -s tests` in an OpenHands SDK environment. All three tests passed with SDK 1.73.1. They check positive and negative keyword matches, one-time injection, the ACP catalog and links in the installed package. The generic Codex skill validator accepts the exported ACP copy and rejects the OpenHands-specific top-level `triggers` field in the source.
+Run `python -m unittest discover -s tests` in an OpenHands SDK environment. The tests check positive and negative keyword matches, one-time injection, the ACP catalog and links in the installed package. The generic Codex skill validator accepts the exported ACP copy and rejects the OpenHands-specific top-level `triggers` field in the source.
+
+## Portable judgement guides
+
+Install the whole role directory. The two bundled guides come from [judgement](https://github.com/earlAchromatic/judgement). Their commit is recorded in `references/judgement/REVISION`. The skill loads principles during engineering or assessment, and frontend guidance only for frontend work. Shared checkouts are optional.
+
+To stage a new copy, run `python3 scripts/install.py ../staging/helm` with Python 3.10 or newer. A complete package installs offline. For a missing bundle, the installer fetches both pages at the recorded revision or the release pin. To refresh, append `--github` and a full commit SHA or `main`. Use one approved SHA across SAGE and HELM. Review the staged files and run the tests before deployment. Existing destinations are preserved.
 
 ## Model-backed checks
 

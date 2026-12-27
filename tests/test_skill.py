@@ -1,6 +1,9 @@
 """Run with python -m unittest discover -s tests in an OpenHands SDK environment."""
 
 import re
+import shutil
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -55,6 +58,12 @@ class HelmTests(unittest.TestCase):
         self.assertIn(str(locations["helm"]), catalog)
         self.assertNotIn(self.skill.content, catalog)
         self.assertEqual(Skill.load(locations["helm"]).content.strip(), self.skill.content.strip())
+        export = locations["helm"].read_text()
+        for guide in (self.package / "references").rglob("*.md"):
+            with self.subTest(guide=guide.relative_to(self.package)):
+                body = guide.read_text().strip()
+                self.assertNotIn(body, suffix.text)
+                self.assertNotIn(body, export)
 
         links = set(re.findall(r"\]\((references/[^)]+)\)", self.skill.content))
         self.assertTrue(links)
@@ -62,8 +71,37 @@ class HelmTests(unittest.TestCase):
         self.assertEqual({source / link for link in links}, set(source.glob("references/*.md")))
         for path in [source / "SKILL.md", *source.glob("references/*.md")]:
             text = path.read_text()
-            if path.name != "SKILL.md":
-                self.assertNotIn(text.strip(), suffix.text)
             for target in re.findall(r"\]\(([^)]+)\)", text):
                 if "://" not in target:
                     self.assertTrue((path.parent / target).is_file(), (path.name, target))
+
+    def test_self_contained_judgement(self):
+        # Exercise a plain directory copy with no shared checkout or linked files.
+        copy = self.root / "relocated" / "helm"
+        shutil.copytree(self.package, copy, symlinks=True, ignore=shutil.ignore_patterns(".git"))
+        skill = Skill.load(copy / "SKILL.md")
+        refs = copy / "references"
+        guide = (refs / "engineering.md").read_text()
+        self.assertRegex((refs / "judgement/REVISION").read_text().strip(), r"^[0-9a-f]{40}$")
+        for name in ("principles.md", "frontend.md"):
+            link = "judgement/" + name
+            self.assertIn(link, skill.resources.references)
+            self.assertIn("](" + link + ")", guide)
+            page = refs / link
+            self.assertTrue(page.resolve().is_relative_to(copy.resolve()))
+            body = page.read_text().strip()
+            self.assertTrue(body)
+            for target in re.findall(r"\]\(([^)]+)\)", body):
+                if "://" not in target:
+                    self.assertTrue((page.parent / target).is_file())
+
+    def test_offline_install(self):
+        target = self.root / "staged" / self.package.name
+        cmd = [sys.executable, str(self.package / "scripts/install.py"), str(target)]
+        subprocess.run(cmd, check=True, env={"PATH": ""})
+        for name in ("REVISION", "principles.md", "frontend.md"):
+            path = Path("references/judgement") / name
+            self.assertEqual((target / path).read_bytes(), (self.package / path).read_bytes())
+        (target / "SKILL.md").write_text("local edits")
+        self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
+        self.assertEqual((target / "SKILL.md").read_text(), "local edits")

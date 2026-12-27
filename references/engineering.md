@@ -1,4 +1,6 @@
-Read `principles.md` from the local `earlAchromatic/judgement` checkout before investigating, implementing or verifying code. Use `~/.agents/judgement` or, only if that directory is absent, `~/.openhands/judgement`. For frontend changes, including native browser alternatives and performance, also read `frontend.md` there. Use one checkout throughout. If a required page is missing, report the path and stop affected work. Do not auto-install or update the library.
+Choose one source of [engineering judgement](https://github.com/earlAchromatic/judgement) for the task. Prefer `~/.agents/judgement`, then `~/.openhands/judgement`, only when both pages are readable and nonempty in that directory. If neither qualifies, continue with the bundled files linked below. No installation or network access is needed for these guides.
+
+Before investigating, implementing or verifying code, read [principles.md](judgement/principles.md) from the chosen source. For frontend work also read [frontend.md](judgement/frontend.md) there. Never mix sources or update guidance mid-task. Stop affected work only if no source supplies the required guidance.
 
 ## Repository, Branch, and Review State
 
